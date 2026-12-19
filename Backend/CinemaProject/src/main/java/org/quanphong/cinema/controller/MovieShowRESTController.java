@@ -5,7 +5,7 @@ import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 import org.quanphong.cinema.model.Employee;
 import org.quanphong.cinema.model.Movie;

@@ -97,7 +97,7 @@ public class snackDaoTest {
 
 		Session session = this.sessionFactory.getCurrentSession();
 
-		List<Snack> newArr1 = session.createQuery("from Snack").list();
+		List<Snack> newArr1 = session.createQuery("from Snack", Snack.class).list();
 
 		assertEquals(newArr.size(), newArr1.size());
 	}

@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.quanphong.cinema.model.Order;
 import org.quanphong.cinema.model.revenueBytime;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,25 +23,25 @@ public class OrderDAO implements iOrderdao {
 
 	public List<Order> getAllOrders() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Order> orderList = session.createQuery("from Order").list();
+		List<Order> orderList = session.createQuery("from Order", Order.class).list();
 		return orderList;
 	}
 	
 	public List<Order> getAllOrdersbyTime() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Order> orderList = session.createQuery("from Order o order by o.ordDate desc, o.ordTime desc").list();
+		List<Order> orderList = session.createQuery("from Order o order by o.ordDate desc, o.ordTime desc", Order.class).list();
 		return orderList;
 	}
 	
 	public List<Order> getAllOrdersNew() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Order> orderList = session.createQuery("from Order o where o.status = 0").list();
+		List<Order> orderList = session.createQuery("from Order o where o.status = 0", Order.class).list();
 		return orderList;
 	}
 
 	public Order getOrder(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Order order = (Order) session.get(Order.class, new Integer(id));
+		Order order = session.find(Order.class, id);
 		return order;
 	}
 
@@ -53,38 +53,38 @@ public class OrderDAO implements iOrderdao {
 
 	public void updateOrder(Order order) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(order);
+		session.merge(order);
 	}
 	
 	public Order updateOrderREST(Order order) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(order);
+		session.merge(order);
 		return order;
 	}
 
 	public void deleteOrder(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Order p = (Order) session.load(Order.class, new Integer(id));
+		Order p = session.getReference(Order.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 	
 	public List<revenueBytime> getRevenuebyTime() {
-		List<revenueBytime> list = new ArrayList();
+		List<revenueBytime> list = new ArrayList<>();
 		Session session = this.sessionFactory.getCurrentSession();
 
 		
-		Query myQuery = session.createQuery("select c.firstName, c.lastName, o.ordDate, sum(t.cost) "
+		Query<Object[]> myQuery = session.createQuery("select c.firstName, c.lastName, o.ordDate, sum(t.cost) "
 		+"from Order o, Ticket t, Customer c "
 		+"where o.id = t.orders.id and o.status = 1 and o.customers.id = c.id "
-		+"group by c.firstName, c.lastName, o.id");
+		+"group by c.firstName, c.lastName, o.id", Object[].class);
 		
 
 		
-		List l = myQuery.list();
+		List<Object[]> l = myQuery.list();
 		for (int i = 0; i<l.size(); i++) {
-			Object[] singleRowValues = (Object[])l.get(i);
+			Object[] singleRowValues = l.get(i);
 			
 			String cusFirstName = (String) singleRowValues[0];
 			String cusLastName = (String) singleRowValues[1];

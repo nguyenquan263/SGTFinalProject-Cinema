@@ -4,7 +4,7 @@
  
 <!-- Database Connection Settings -->
  
-<property name="connection.driver_class">com.mysql.jdbc.Driver</property>
+<property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
  
 <property name="connection.url">jdbc:mysql://localhost:3306/cinema</property>
  
@@ -13,8 +13,6 @@
 <property name="connection.password">cineadmin</property>
  
  
- 
- <property name="hibernate.current_session_context_class">org.hibernate.context.ThreadLocalSessionContext</property> 
  
  <property name="current_session_context_class">thread</property>
 <!-- Connection Pool Size (built-in) -->
@@ -28,7 +26,7 @@
  
 <!-- Disable the second-level cache -->
  
-<property name="cache.provider_class">org.hibernate.cache.NoCacheProvider</property>
+<property name="cache.use_second_level_cache">false</property>
  
 <!-- Echo all executed SQL to stdout -->
  

@@ -6,7 +6,7 @@ import java.util.List;
 import org.quanphong.cinema.model.Movie;
 import org.quanphong.cinema.model.Room;
 import org.quanphong.cinema.model.movieRevevue;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -27,20 +27,20 @@ public class MovieDAO implements iMoviedao {
 	public List<Movie> getAllMovies() {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		List<Movie> movieList = session.createQuery("from Movie").list();
+		List<Movie> movieList = session.createQuery("from Movie", Movie.class).list();
 		return movieList;
 	}
 	
 	public List<Movie> getAllMoviesActive() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Movie> movieList = session.createQuery("select m from Movie m where m.status=0").list();
+		List<Movie> movieList = session.createQuery("select m from Movie m where m.status=0", Movie.class).list();
 		return movieList;
 	}
 
 	public Movie getMovie(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		Movie movie = (Movie) session.get(Movie.class, new Integer(id));
+		Movie movie = session.find(Movie.class, id);
 		return movie;
 	}
 
@@ -56,13 +56,13 @@ public class MovieDAO implements iMoviedao {
 
 	public void updateMovie(Movie movie) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(movie);
+		session.merge(movie);
 	}
 	
 	public Movie updateMovieREST(Movie movie) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		session.update(movie);
+		session.merge(movie);
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();
 		}
@@ -72,9 +72,9 @@ public class MovieDAO implements iMoviedao {
 	public void deleteMovie(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		Movie p = (Movie) session.load(Movie.class, new Integer(id));
+		Movie p = session.getReference(Movie.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();
@@ -82,20 +82,20 @@ public class MovieDAO implements iMoviedao {
 	}	
 	
 	public List<movieRevevue> getAllmovieRevenue() {
-		List<movieRevevue> list = new ArrayList();
+		List<movieRevevue> list = new ArrayList<>();
 		Session session = this.sessionFactory.getCurrentSession();
 
 		
-		Query myQuery = session.createQuery("select m.name, sum(t.cost) "
+		Query<Object[]> myQuery = session.createQuery("select m.name, sum(t.cost) "
 				+ "from Movie m, MovieShow ms, Ticket t "
 				+ "where  (ms.movies.id = m.id) and (t.movieShows.id = ms.id) and (m.status = 0) "
-				+ "group by m.name ");
+				+ "group by m.name ", Object[].class);
 		
 
 		
-		List l = myQuery.list();
+		List<Object[]> l = myQuery.list();
 		for (int i = 0; i<l.size(); i++) {
-			Object[] singleRowValues = (Object[])l.get(i);
+			Object[] singleRowValues = l.get(i);
 			String movieName = (String)singleRowValues[0];
 			Long Revenue = (Long)singleRowValues[1];
 			list.add(new movieRevevue(movieName, Revenue));

@@ -27,14 +27,14 @@ public class NewDAO implements iNewdao {
 	public List<New> getAllNews() {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		List<New> new1List = session.createQuery("from New").list();
+		List<New> new1List = session.createQuery("from New", New.class).list();
 		return new1List;
 	}
 
 	public New getNew(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		New new1 = (New) session.get(New.class, new Integer(id));
+		New new1 = session.find(New.class, id);
 		return new1;
 	}
 
@@ -50,13 +50,13 @@ public class NewDAO implements iNewdao {
 
 	public void updateNew(New new1) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(new1);
+		session.merge(new1);
 	}
 	
 	public New updateNewREST(New new1) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		session.update(new1);
+		session.merge(new1);
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();
 		};
@@ -66,9 +66,9 @@ public class NewDAO implements iNewdao {
 	public void deleteNew(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		New p = (New) session.load(New.class, new Integer(id));
+		New p = session.getReference(New.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();

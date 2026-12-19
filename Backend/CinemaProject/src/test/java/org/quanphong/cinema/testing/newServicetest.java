@@ -125,7 +125,7 @@ public class newServicetest {
 
 		Session session = this.sessionFactory.getCurrentSession();
 
-		List<New> newArr1 = session.createQuery("from New").list();
+		List<New> newArr1 = session.createQuery("from New", New.class).list();
 
 		assertEquals(newArr.size(), newArr1.size());
 	}

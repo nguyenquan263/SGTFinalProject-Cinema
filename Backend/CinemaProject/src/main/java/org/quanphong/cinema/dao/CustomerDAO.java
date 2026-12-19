@@ -20,13 +20,13 @@ public class CustomerDAO implements iCustomerdao {
 
 	public List<Customer> getAllCustomers() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Customer> customerList = session.createQuery("from Customer").list();
+		List<Customer> customerList = session.createQuery("from Customer", Customer.class).list();
 		return customerList;
 	}
 
 	public Customer getCustomer(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Customer customer = (Customer) session.get(Customer.class, new Integer(id));
+		Customer customer = session.find(Customer.class, id);
 		return customer;
 	}
 
@@ -38,20 +38,20 @@ public class CustomerDAO implements iCustomerdao {
 
 	public void updateCustomer(Customer customer) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(customer);
+		session.merge(customer);
 	}
 	
 	public Customer updateCustomerREST(Customer customer) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(customer);
+		session.merge(customer);
 		return customer;
 	}
 
 	public void deleteCustomer(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Customer p = (Customer) session.load(Customer.class, new Integer(id));
+		Customer p = session.getReference(Customer.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }

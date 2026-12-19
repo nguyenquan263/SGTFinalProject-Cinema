@@ -18,13 +18,13 @@ public class RoomDAO implements iRoomdao {
 
 	public List<Room> getAllRooms() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Room> roomList = session.createQuery("from Room").list();
+		List<Room> roomList = session.createQuery("from Room", Room.class).list();
 		return roomList;
 	}
 
 	public Room getRoom(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Room room = (Room) session.get(Room.class, new Integer(id));
+		Room room = session.find(Room.class, id);
 		return room;
 	}
 
@@ -36,20 +36,20 @@ public class RoomDAO implements iRoomdao {
 
 	public void updateRoom(Room room) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(room);
+		session.merge(room);
 	}
 	
 	public Room updateRoomREST(Room room) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(room);
+		session.merge(room);
 		return room;
 	}
 
 	public void deleteRoom(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Room p = (Room) session.load(Room.class, new Integer(id));
+		Room p = session.getReference(Room.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }

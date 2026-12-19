@@ -96,7 +96,7 @@ public class movieDaoTest {
 
 		Session session = this.sessionFactory.getCurrentSession();
 
-		List<Movie> newArr1 = session.createQuery("from Movie").list();
+		List<Movie> newArr1 = session.createQuery("from Movie", Movie.class).list();
 
 		assertEquals(newArr.size(), newArr1.size());
 	}

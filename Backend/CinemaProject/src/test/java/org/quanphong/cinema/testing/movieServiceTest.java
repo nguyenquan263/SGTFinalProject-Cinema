@@ -116,7 +116,7 @@ public class movieServiceTest {
 
 		Session session = this.sessionFactory.getCurrentSession();
 
-		List<Movie> movieArr1 = session.createQuery("from Movie").list();
+		List<Movie> movieArr1 = session.createQuery("from Movie", Movie.class).list();
 
 		assertEquals(movieArr.size(), movieArr1.size());
 	}

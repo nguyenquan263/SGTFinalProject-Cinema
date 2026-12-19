@@ -18,13 +18,13 @@ public class SeatDAO implements iSeatdao {
 
 	public List<Seat> getAllSeats() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Seat> seatList = session.createQuery("from Seat").list();
+		List<Seat> seatList = session.createQuery("from Seat", Seat.class).list();
 		return seatList;
 	}
 
 	public Seat getSeat(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Seat seat = (Seat) session.get(Seat.class, new Integer(id));
+		Seat seat = session.find(Seat.class, id);
 		return seat;
 	}
 
@@ -36,20 +36,20 @@ public class SeatDAO implements iSeatdao {
 
 	public void updateSeat(Seat seat) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(seat);
+		session.merge(seat);
 	}
 	
 	public Seat updateSeatREST(Seat seat) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(seat);
+		session.merge(seat);
 		return seat;
 	}
 
 	public void deleteSeat(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Seat p = (Seat) session.load(Seat.class, new Integer(id));
+		Seat p = session.getReference(Seat.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }

@@ -21,14 +21,14 @@ public class SnackDAO implements iSnackdao {
 	public List<Snack> getAllSnacks() {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		List<Snack> snackList = session.createQuery("from Snack").list();
+		List<Snack> snackList = session.createQuery("from Snack", Snack.class).list();
 		return snackList;
 	}
 
 	public Snack getSnack(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		Snack snack = (Snack) session.get(Snack.class, new Integer(id));
+		Snack snack = session.find(Snack.class, id);
 		return snack;
 	}
 
@@ -44,13 +44,13 @@ public class SnackDAO implements iSnackdao {
 
 	public void updateSnack(Snack snack) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(snack);
+		session.merge(snack);
 	}
 	
 	public Snack updateSnackREST(Snack snack) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		session.update(snack);
+		session.merge(snack);
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();
 		};
@@ -60,9 +60,9 @@ public class SnackDAO implements iSnackdao {
 	public void deleteSnack(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		Snack p = (Snack) session.load(Snack.class, new Integer(id));
+		Snack p = session.getReference(Snack.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 		if (!trans.getStatus().equals(TransactionStatus.ACTIVE)){
 			trans.commit();

@@ -18,13 +18,13 @@ public class TicketDAO implements iTicketdao {
 
 	public List<Ticket> getAllTickets() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Ticket> ticketList = session.createQuery("from Ticket").list();
+		List<Ticket> ticketList = session.createQuery("from Ticket", Ticket.class).list();
 		return ticketList;
 	}
 
 	public Ticket getTicket(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Ticket ticket = (Ticket) session.get(Ticket.class, new Integer(id));
+		Ticket ticket = session.find(Ticket.class, id);
 		return ticket;
 	}
 
@@ -36,20 +36,20 @@ public class TicketDAO implements iTicketdao {
 
 	public void updateTicket(Ticket ticket) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(ticket);
+		session.merge(ticket);
 	}
 	
 	public Ticket updateTicketREST(Ticket ticket) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(ticket);
+		session.merge(ticket);
 		return ticket;
 	}
 
 	public void deleteTicket(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Ticket p = (Ticket) session.load(Ticket.class, new Integer(id));
+		Ticket p = session.getReference(Ticket.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }

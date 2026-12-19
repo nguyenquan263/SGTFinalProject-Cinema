@@ -119,7 +119,7 @@ public class snackServiceTest {
 
 		Session session = this.sessionFactory.getCurrentSession();
 
-		List<Snack> snackArr1 = session.createQuery("from Snack").list();
+		List<Snack> snackArr1 = session.createQuery("from Snack", Snack.class).list();
 
 		assertEquals(snackArr.size(), snackArr1.size());
 	}

@@ -21,14 +21,14 @@ public class EmployeeDAO implements iEmployeedao {
 
 	public List<Employee> getAllEmployees() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<Employee> employeeList = session.createQuery("from Employee").list();
+		List<Employee> employeeList = session.createQuery("from Employee", Employee.class).list();
 		return employeeList;
 	}
 
 	public Employee getEmployee(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
 		Transaction trans=session.beginTransaction();
-		Employee employee = (Employee) session.get(Employee.class, new Integer(id));
+		Employee employee = session.find(Employee.class, id);
 		return employee;
 	}
 
@@ -40,20 +40,20 @@ public class EmployeeDAO implements iEmployeedao {
 
 	public void updateEmployee(Employee employee) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(employee);
+		session.merge(employee);
 	}
 	
 	public Employee updateEmployeeREST(Employee employee) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(employee);
+		session.merge(employee);
 		return employee;
 	}
 
 	public void deleteEmployee(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		Employee p = (Employee) session.load(Employee.class, new Integer(id));
+		Employee p = session.getReference(Employee.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }

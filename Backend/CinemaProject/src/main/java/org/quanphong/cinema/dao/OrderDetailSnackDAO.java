@@ -18,13 +18,13 @@ public class OrderDetailSnackDAO implements iOrderDetailSnackdao {
 
 	public List<OrderDetailSnack> getAllOrderDetailSnacks() {
 		Session session = this.sessionFactory.getCurrentSession();
-		List<OrderDetailSnack> orderdetailsnackList = session.createQuery("from OrderDetailSnack").list();
+		List<OrderDetailSnack> orderdetailsnackList = session.createQuery("from OrderDetailSnack", OrderDetailSnack.class).list();
 		return orderdetailsnackList;
 	}
 
 	public OrderDetailSnack getOrderDetailSnack(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		OrderDetailSnack orderdetailsnack = (OrderDetailSnack) session.get(OrderDetailSnack.class, new Integer(id));
+		OrderDetailSnack orderdetailsnack = session.find(OrderDetailSnack.class, id);
 		return orderdetailsnack;
 	}
 
@@ -36,21 +36,21 @@ public class OrderDetailSnackDAO implements iOrderDetailSnackdao {
 
 	public void updateOrderDetailSnack(OrderDetailSnack orderdetailsnack) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(orderdetailsnack);
+		session.merge(orderdetailsnack);
 	}
 	
 	public OrderDetailSnack updateOrderDetailSnackREST(OrderDetailSnack orderdetailsnack) {
 		Session session = this.sessionFactory.getCurrentSession();
-		session.update(orderdetailsnack);
+		session.merge(orderdetailsnack);
 		
 		return orderdetailsnack;
 	}
 
 	public void deleteOrderDetailSnack(int id) {
 		Session session = this.sessionFactory.getCurrentSession();
-		OrderDetailSnack p = (OrderDetailSnack) session.load(OrderDetailSnack.class, new Integer(id));
+		OrderDetailSnack p = session.getReference(OrderDetailSnack.class, id);
 		if (null != p) {
-			session.delete(p);
+			session.remove(p);
 		}
 	}	
 }
