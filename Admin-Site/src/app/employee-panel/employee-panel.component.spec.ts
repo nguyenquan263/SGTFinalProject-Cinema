@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EmployeePanelComponent } from './employee-panel.component';
 
@@ -6,12 +6,12 @@ describe('EmployeePanelComponent', () => {
   let component: EmployeePanelComponent;
   let fixture: ComponentFixture<EmployeePanelComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ EmployeePanelComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EmployeePanelComponent);

@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { Http, Response, Headers } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { NewService } from '../new.service';
 import { MovieService } from '../movie.service';
 import { Router } from '@angular/router';
@@ -8,6 +7,8 @@ import { CookieService } from 'ngx-cookie-service';
 declare var $: any;
 @Component({
   selector: 'app-index',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css'],
   providers: [NewService, MovieService, CookieService]
@@ -18,7 +19,7 @@ export class IndexComponent implements OnInit {
   movies: any[];
 
   hotMovies: any[] = [];
-  constructor(private _http: Http, private newService: NewService, private movieService: MovieService, private router: Router, private cookie: CookieService) {
+  constructor(private _http: HttpClient, private newService: NewService, private movieService: MovieService, private router: Router, private cookie: CookieService) {
 
   }
   ngOnInit() {

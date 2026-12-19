@@ -1,17 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { OrderService } from '../order.service';
 import { OrderDetailSnackService } from "../order-detail-snack.service";
 import { TicketService } from '../ticket.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 import { MovieshowService } from '../movieshow.service';
 
 
 declare var $: any;
 @Component({
   selector: 'app-order-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './order-panel.component.html',
   styleUrls: ['./order-panel.component.css'],
   providers: [TicketService, OrderService, OrderDetailSnackService, CookieService, MovieshowService]
@@ -56,7 +57,7 @@ export class OrderPanelComponent implements OnInit {
   //--------------------------------------------------
   msAftertoday: any;
 
-  constructor(private ticketService: TicketService, private ordersnackService: OrderDetailSnackService, private orderService: OrderService, private movieshowService: MovieshowService, private cookies: CookieService , private http: Http, private router: Router) { }
+  constructor(private ticketService: TicketService, private ordersnackService: OrderDetailSnackService, private orderService: OrderService, private movieshowService: MovieshowService, private cookies: CookieService , private http: HttpClient, private router: Router) { }
 
   ngOnInit() {
     this.empName = this.cookies.get('loginEmployee');

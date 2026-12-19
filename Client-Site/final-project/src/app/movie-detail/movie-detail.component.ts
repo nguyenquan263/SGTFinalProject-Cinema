@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
-import { Http, Response, Headers } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 @Component({
   selector: 'app-movie-detail',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './movie-detail.component.html',
   styleUrls: ['./movie-detail.component.css'],
   providers: [CookieService,]
@@ -12,15 +13,14 @@ import 'rxjs/add/operator/map';
 export class MovieDetailComponent implements OnInit {
   currentID = null;
   currentMovie: any;
-  constructor(private cookies: CookieService, private http: Http, private router: Router) {
+  constructor(private cookies: CookieService, private http: HttpClient, private router: Router) {
 
   }
 
   ngOnInit() {
     // this.currentMovie = this.MDS.getMovie(this.cookies.get('clickedMovieID'));
     // console.log(this.currentMovie);
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getMovieREST/' + this.cookies.get('clickedMovieID'))
-      .map((res: Response) => res.json())
+    return this.http.get<any>('http://localhost:8080/QuanPhongGroup/getMovieREST/' + this.cookies.get('clickedMovieID'))
       .subscribe(currentMovie => {
         this.currentMovie = currentMovie;
       });

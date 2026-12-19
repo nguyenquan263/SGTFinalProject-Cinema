@@ -1,14 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { MovieshowService } from '../movieshow.service';
 import { MovieService } from '../movie.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
 import { ViewEncapsulation } from '@angular/core';
-import 'rxjs/add/operator/map';
 declare var $: any;
 @Component({
   selector: 'app-movie-showpanel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './movie-showpanel.component.html',
   styleUrls: ['./movie-showpanel.component.css'],
   encapsulation: ViewEncapsulation.None,
@@ -23,6 +24,7 @@ export class MovieShowpanelComponent implements OnInit {
   movieID: string = '';
   id:'';
   movieName:'';
+  name: any; // referenced by the delete dialog template
   dateShow: string = '';
   beginTime: string = '';
   endTime: string = '';
@@ -33,7 +35,7 @@ export class MovieShowpanelComponent implements OnInit {
 
   currMSID: string;
   //------------------------------------------------------
-  constructor(private movieshowService: MovieshowService, private cookies: CookieService, private http: Http, private router: Router, private movieService: MovieService) {
+  constructor(private movieshowService: MovieshowService, private cookies: CookieService, private http: HttpClient, private router: Router, private movieService: MovieService) {
     this.movieshowService.getMovieShows()
       .then(movieshows => {
         this.movieshows = movieshows;

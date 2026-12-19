@@ -1,15 +1,15 @@
 import { TestBed, inject } from '@angular/core/testing';
 
-import { MovieShowService } from './movie-show.service';
+import { MovieshowService } from './movie-show.service';
 
-describe('MovieShowService', () => {
+describe('MovieshowService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [MovieShowService]
+      providers: [MovieshowService]
     });
   });
 
-  it('should be created', inject([MovieShowService], (service: MovieShowService) => {
+  it('should be created', inject([MovieshowService], (service: MovieshowService) => {
     expect(service).toBeTruthy();
   }));
 });

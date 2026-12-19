@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { snackService } from './snack.service';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { Http, Response } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 declare var $: any;
 @Component({
   selector: 'app-snack',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './snack.component.html',
   styleUrls: ['./snack.component.css'],
   providers: [snackService, CookieService]
@@ -17,7 +19,7 @@ export class SnackComponent implements OnInit {
   quantity: number = 1;
   currentSnackID: number;
   currentSnack: any;
-  constructor(private snackServ: snackService, private router: Router, private cookies: CookieService, private http: Http) {
+  constructor(private snackServ: snackService, private router: Router, private cookies: CookieService, private http: HttpClient) {
     this.snackServ.getSnacks()
       .then(snacks => {
         this.snacks = snacks;
@@ -46,8 +48,7 @@ export class SnackComponent implements OnInit {
       let q = this.quantity;
       
       if (q>0){
-      this.http.get('http://localhost:8080/QuanPhongGroup/getSnackREST/' + this.currentSnackID)
-        .map((res: Response) => res.json())
+      this.http.get<any>('http://localhost:8080/QuanPhongGroup/getSnackREST/' + this.currentSnackID)
         .subscribe(currentSnack => {
           this.currentSnack = currentSnack;
           console.log(this.currentSnack);

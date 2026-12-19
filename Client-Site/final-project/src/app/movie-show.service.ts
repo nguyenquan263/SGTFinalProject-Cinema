@@ -1,23 +1,17 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 @Injectable()
 export class MovieshowService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getMovieShows() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllMovieShowsActiveREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllMovieShowsActiveREST'));
   }
 
   getMovieShowsbyMovieID(id: number){
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getMovieShowRESTbyMovieID/'+id)
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getMovieShowRESTbyMovieID/'+id));
   }
 
 }

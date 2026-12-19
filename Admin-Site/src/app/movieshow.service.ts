@@ -1,31 +1,22 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 declare var $: any;
 @Injectable()
 export class MovieshowService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getMovieShows() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllMovieShowsREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllMovieShowsREST'));
   }
 
   getMovieShowsafterToday(){
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllMovieShowsafterTodayREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllMovieShowsafterTodayREST'));
   }
  
   getTicketsbyMS(msid: number) {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getTicketsRESTbyMovieShowID/'+msid)
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getTicketsRESTbyMovieShowID/'+msid));
   }
 
   addMovieShow(movieShow: any){
@@ -124,7 +115,7 @@ export class MovieshowService {
   }
 
   deleteMovieShow(id: number) {
-    this.http.get('http://localhost:8080/QuanPhongGroup/deleteMovieShowREST/'+id).toPromise()
+    firstValueFrom(this.http.get('http://localhost:8080/QuanPhongGroup/deleteMovieShowREST/'+id, { responseType: 'text' }))
     .then(function (response) {
         console.log('get',response)
         setTimeout(() => {

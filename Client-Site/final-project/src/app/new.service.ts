@@ -1,16 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 @Injectable()
 export class NewService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getNews() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllNewsREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllNewsREST'));
   }
 
 

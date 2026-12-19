@@ -1,14 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
 @Injectable()
 export class SeatService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getSeatIDByRCRID(row: string, column: string, roomid: string) {
-    this.http.get('http://localhost:8080/QuanPhongGroup//getSeatRESTbyRowColumnRoom/'+row+'&'+column+'&'+roomid)
-    .map((res: Response) => res.json())
+    this.http.get<any>('http://localhost:8080/QuanPhongGroup//getSeatRESTbyRowColumnRoom/'+row+'&'+column+'&'+roomid)
     .subscribe(seat => {return seat});
   }
 

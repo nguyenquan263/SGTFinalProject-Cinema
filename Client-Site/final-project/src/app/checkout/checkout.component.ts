@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
-import { Http, Response } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router'
 declare var $: any;
 @Component({
   selector: 'app-checkout',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './checkout.component.html',
   styleUrls: ['./checkout.component.css'],
   encapsulation: ViewEncapsulation.None,
@@ -23,7 +25,7 @@ export class CheckoutComponent implements OnInit {
   sumCost: number = 0;
   seatIDarr: string[];
   movieShowIDarr: string[];
-  constructor(private cookie: CookieService, private http: Http, private router: Router) { }
+  constructor(private cookie: CookieService, private http: HttpClient, private router: Router) { }
 
 
   ngOnInit() {
@@ -96,8 +98,7 @@ export class CheckoutComponent implements OnInit {
   checkOut() {
     var ords: any;
     var future: number;
-    this.http.get('http://localhost:8080/QuanPhongGroup/getAllOrdersREST')
-      .map((res: Response) => res.json())
+    this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllOrdersREST')
       .subscribe(order => {
         ords = order;
       });

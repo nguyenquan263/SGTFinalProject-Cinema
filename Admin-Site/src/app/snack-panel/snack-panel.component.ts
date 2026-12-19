@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { SnackService } from '../snack.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 declare var $: any;
 @Component({
   selector: 'app-snack-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './snack-panel.component.html',
   styleUrls: ['./snack-panel.component.css'],
   providers: [SnackService,CookieService]
@@ -23,7 +24,7 @@ export class SnackPanelComponent implements OnInit {
   //-------------------------------------------------
 
 
-  constructor(private snackService: SnackService, private cookies: CookieService, private http: Http, private router: Router) { }
+  constructor(private snackService: SnackService, private cookies: CookieService, private http: HttpClient, private router: Router) { }
 
   ngOnInit() {
     this.empName=this.cookies.get('loginEmployee');

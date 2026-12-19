@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { MovieService } from '../movie.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 
 declare var $: any;
 @Component({
   selector: 'app-movie-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './movie-panel.component.html',
   styleUrls: ['./movie-panel.component.css'],
   providers: [MovieService,CookieService]
@@ -40,7 +41,7 @@ export class MoviePanelComponent implements OnInit {
   //-------------------------------------------------
 
 
-  constructor(private movieService: MovieService,  private cookies: CookieService, private http: Http, private router: Router) { }
+  constructor(private movieService: MovieService,  private cookies: CookieService, private http: HttpClient, private router: Router) { }
 
   ngOnInit() {
     this.empName=this.cookies.get('loginEmployee');

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CheckoutConfirmComponent } from './checkout-confirm.component';
 
@@ -6,12 +6,12 @@ describe('CheckoutConfirmComponent', () => {
   let component: CheckoutConfirmComponent;
   let fixture: ComponentFixture<CheckoutConfirmComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ CheckoutConfirmComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckoutConfirmComponent);

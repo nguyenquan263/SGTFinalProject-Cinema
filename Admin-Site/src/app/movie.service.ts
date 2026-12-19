@@ -1,26 +1,20 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 
 declare var $: any;
 @Injectable()
 export class MovieService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getMovies() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllMoviesREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllMoviesREST'));
   }
 
   getMoviesActive() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllMoviesActiveREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllMoviesActiveREST'));
   }
   addMovie(movie: any) {
     var ok = true;
@@ -175,7 +169,7 @@ export class MovieService {
   }
 
   deleteMovie(id: number) {
-    this.http.get('http://localhost:8080/QuanPhongGroup/deleteMovieREST/'+id).toPromise()
+    firstValueFrom(this.http.get('http://localhost:8080/QuanPhongGroup/deleteMovieREST/'+id, { responseType: 'text' }))
     .then(function (response) {
         console.log('get',response)
         setTimeout(() => {

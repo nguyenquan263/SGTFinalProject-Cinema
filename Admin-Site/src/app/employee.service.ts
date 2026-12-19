@@ -1,18 +1,15 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 declare var $: any;
 @Injectable()
 export class EmployeeService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getEmployees() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllEmployeesREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllEmployeesREST'));
   }
 
   addEmployee(employee: any) {
@@ -144,7 +141,7 @@ export class EmployeeService {
   //   });
   // }
   deleteEmployee(id: number) {
-    this.http.get('http://localhost:8080/QuanPhongGroup/deleteEmployeeREST/'+id).toPromise()
+    firstValueFrom(this.http.get('http://localhost:8080/QuanPhongGroup/deleteEmployeeREST/'+id, { responseType: 'text' }))
     .then(function (response) {
         console.log('get',response)
         setTimeout(() => {

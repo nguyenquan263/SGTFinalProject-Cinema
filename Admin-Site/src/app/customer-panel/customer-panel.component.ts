@@ -1,14 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CustomerServiceService } from '../customer-service.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import { Cookie } from 'ng2-cookies';
-import 'rxjs/add/operator/map';
 
 declare var $: any;
 @Component({
   selector: 'app-customer-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './customer-panel.component.html',
   styleUrls: ['./customer-panel.component.css'],
   providers: [CustomerServiceService,CookieService]
@@ -35,7 +35,7 @@ export class CustomerPanelComponent implements OnInit {
   //-------------------------------------------------
 
 
-  constructor(private customerService: CustomerServiceService,  private cookies: CookieService, private http: Http, private router: Router) { }
+  constructor(private customerService: CustomerServiceService,  private cookies: CookieService, private http: HttpClient, private router: Router) { }
 
   ngOnInit() {
    

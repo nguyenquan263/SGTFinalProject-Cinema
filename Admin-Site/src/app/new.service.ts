@@ -1,18 +1,15 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 declare var $: any;
 @Injectable()
 
 export class NewService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getNews() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllNewsREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllNewsREST'));
   }
   addNews(news: any) {
     var ok = true;
@@ -119,7 +116,7 @@ export class NewService {
     } else alert('Please fill all necessary field!');
   }
   deleteNew(id: number) {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/deleteNewREST/'+id).subscribe(data => {
+    return this.http.get('http://localhost:8080/QuanPhongGroup/deleteNewREST/'+id, { responseType: 'text' }).subscribe(data => {
       alert("Delete successfully!");
       setTimeout(() => {
         location.reload();

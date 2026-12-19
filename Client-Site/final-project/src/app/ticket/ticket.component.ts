@@ -1,16 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ViewEncapsulation } from '@angular/core';
 import { MovieService } from '../movie.service';
 import { MovieshowService } from '../movie-show.service';
 import { TicketService } from '../ticket.service';
 import { CookieService } from 'ngx-cookie-service';
 import { SeatService } from '../seat.service';
-import { Http, Response, Headers } from '@angular/http';
-import 'rxjs/add/operator/map';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 declare var $: any;
 @Component({
   selector: 'app-ticket',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './ticket.component.html',
   styleUrls: ['./ticket.component.css'],
   encapsulation: ViewEncapsulation.None,
@@ -40,13 +41,12 @@ export class TicketComponent implements OnInit {
   //----------------------------------------
   clickedMS = false;
   clickedGC = false;
-  constructor(private movieService: MovieService, private movieShowService: MovieshowService, private cookies: CookieService, private http: Http
+  constructor(private movieService: MovieService, private movieShowService: MovieshowService, private cookies: CookieService, private http: HttpClient
     , private ticketService: TicketService, private seatService: SeatService, private router:Router) {
     // alert(this.cookies.get('clickedMovieID'));
     this.currentMovieID = this.cookies.get('clickedMovieID');
 
-    this.currentMovie = this.http.get('http://localhost:8080/QuanPhongGroup/getMovieREST/' + this.cookies.get('clickedMovieID'))
-      .map((res: Response) => res.json())
+    this.currentMovie = this.http.get<any>('http://localhost:8080/QuanPhongGroup/getMovieREST/' + this.cookies.get('clickedMovieID'))
       .subscribe(currentMovie => {
         this.currentMovie = currentMovie;
         //console.log(this.currentMovie);
@@ -63,8 +63,7 @@ export class TicketComponent implements OnInit {
       })
       .catch(err => console.log(err));
     
-    this.http.get('http://localhost:8080/QuanPhongGroup/getAllSeatsREST')
-    .map((res: Response) => res.json())
+    this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllSeatsREST')
     .subscribe(seat => {
       this.seats = seat;
     });
@@ -190,8 +189,7 @@ export class TicketComponent implements OnInit {
     this.chosenMovShowID = ms.id;
     this.price = ms.cost;
 
-    this.http.get('http://localhost:8080/QuanPhongGroup/getTicketsRESTbyMovieShowID/' + ms.id)
-      .map((res: Response) => res.json())
+    this.http.get<any>('http://localhost:8080/QuanPhongGroup/getTicketsRESTbyMovieShowID/' + ms.id)
       .subscribe(currentMovie => {
         tickets = currentMovie;
         //console.log(tickets);

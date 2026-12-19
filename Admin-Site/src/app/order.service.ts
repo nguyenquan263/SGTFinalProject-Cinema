@@ -1,53 +1,35 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 declare var $: any;
 @Injectable()
 export class OrderService {
 
-  constructor(private http: Http) { }
+  constructor(private http: HttpClient) { }
 
   getOrders() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllOrdersREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllOrdersREST'));
   }
 
   getOrdersNew() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllOrdersNewREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllOrdersNewREST'));
   }
 
   getOrdersbyTime() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllOrdersbyTimeREST')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllOrdersbyTimeREST'));
   }
 
   getRevenue1() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllmovieshowRevenue')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllmovieshowRevenue'));
   }
 
   getRevenue2() {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/getAllorderRevenue')
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllorderRevenue'));
   }
 
   expireOrders(id:number) {
-    return this.http.get('http://localhost:8080/QuanPhongGroup/expireOrder/'+id)
-      .toPromise()
-      .then(res => res.json())
-      .then(resJson => resJson);
+    return firstValueFrom(this.http.get('http://localhost:8080/QuanPhongGroup/expireOrder/'+id, { responseType: 'text' }));
   }
 
 

@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ViewEncapsulation } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
-import { Http, Response } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 declare var $: any;
 @Component({
   selector: 'app-header',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
   encapsulation: ViewEncapsulation.None,
@@ -26,11 +28,10 @@ export class HeaderComponent implements OnInit {
   //----------------
   userName: string;
   password: string;
-  constructor(private cookies: CookieService, private http: Http, private router: Router) {
+  constructor(private cookies: CookieService, private http: HttpClient, private router: Router) {
     let currCusid = this.cookies.get("signedCusID");
     if (currCusid !== "") {
-      this.http.get('http://localhost:8080/QuanPhongGroup/getCustomerREST/' + currCusid)
-        .map((res: Response) => res.json())
+      this.http.get<any>('http://localhost:8080/QuanPhongGroup/getCustomerREST/' + currCusid)
         .subscribe(customer => {
           this.currCustomer = customer;
         });
@@ -80,8 +81,7 @@ export class HeaderComponent implements OnInit {
 
   logIn() {
     let customers: any;
-    this.http.get('http://localhost:8080/QuanPhongGroup/getAllCustomersREST')
-      .map((res: Response) => res.json())
+    this.http.get<any>('http://localhost:8080/QuanPhongGroup/getAllCustomersREST')
       .subscribe(customer => {
         customers = customer;
       });

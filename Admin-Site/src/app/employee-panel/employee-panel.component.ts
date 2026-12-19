@@ -1,14 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { EmployeeService } from '../employee.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 
 
 declare var $: any;
 @Component({
   selector: 'app-employee-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './employee-panel.component.html',
   styleUrls: ['./employee-panel.component.css'] ,
   providers: [EmployeeService,CookieService]
@@ -35,7 +36,7 @@ export class EmployeePanelComponent implements OnInit {
   //-------------------------------------------------
 
 
-  constructor(private employeeService: EmployeeService, private cookies: CookieService, private http: Http, private router: Router) { }
+  constructor(private employeeService: EmployeeService, private cookies: CookieService, private http: HttpClient, private router: Router) { }
 
   ngOnInit() {
     this.empName=this.cookies.get('loginEmployee');

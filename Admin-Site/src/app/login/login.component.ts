@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { EmployeeService  } from '../employee.service';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -8,6 +8,8 @@ import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-login',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
   providers: [EmployeeService,CookieService]

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MovieShowpanelComponent } from './movie-showpanel.component';
 
@@ -6,12 +6,12 @@ describe('MovieShowpanelComponent', () => {
   let component: MovieShowpanelComponent;
   let fixture: ComponentFixture<MovieShowpanelComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ MovieShowpanelComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MovieShowpanelComponent);

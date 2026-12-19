@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { NewService } from '../new.service';
-import { Http, RequestOptions } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
-import 'rxjs/add/operator/map';
 declare var $: any;
 @Component({
   selector: 'app-new-panel',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './new-panel.component.html',
   styleUrls: ['./new-panel.component.css'],
   providers: [NewService,CookieService]
@@ -22,7 +23,13 @@ export class NewPanelComponent implements OnInit {
   time = '';
   de = '';
   empName = '';
-  constructor(private newService: NewService, private cookies: CookieService, private http: Http, private router: Router) { }
+  // referenced by the template only
+  name: any;
+  day: any;
+  imagelink1: any;
+  // HTML of the Froala editors (bound with [(froalaModel)])
+  content = '';
+  constructor(private newService: NewService, private cookies: CookieService, private http: HttpClient, private router: Router) { }
   ngOnInit() {
     this.empName=this.cookies.get('loginEmployee');
     $(document).ready(function () {
@@ -53,17 +60,10 @@ export class NewPanelComponent implements OnInit {
         })
         .catch(err => console.log(err));
 
-    //---------------------------------------------------
-    $('#editText').on('froalaEditor.contentChanged froalaEditor.initialized', function (e, editor) {
-      $('#preview').text(editor.codeBeautifier.run(editor.html.get()));
-    }).froalaEditor();
-    $('#ceditText').on('froalaEditor.contentChanged froalaEditor.initialized', function (e, editor) {
-      $('#cpreview').text(editor.codeBeautifier.run(editor.html.get()));
-    }).froalaEditor();
   }
   openaddNew(){
     this.title = '';
-    $('div#editText').froalaEditor('html.set', '');
+    this.content = '';
   }
   addNews() {
       let SysTime = new Date();
@@ -72,7 +72,7 @@ export class NewPanelComponent implements OnInit {
         imagelink1: this.imageLink,
         postdate : SysTime.getFullYear() + '-' + (SysTime.getMonth()+1) + '-' + SysTime.getDate(),
         posttime : SysTime.getHours() + ':' + SysTime.getMinutes() + ':' + SysTime.getMinutes(),
-        detail : $('div#editText').froalaEditor('html.get') + '',
+        detail : this.content + '',
         employeeId: this.cookies.get('loginEmployeeID'),
         status : 0,
       };
@@ -102,7 +102,7 @@ export class NewPanelComponent implements OnInit {
     
     $('#cNewimageLinkTF').val(targetNew.imageLink1);
     $('#cCusstatusDDL').trigger('change')
-    $('div#ceditText').froalaEditor('html.set', targetNew.detail);
+    this.content = targetNew.detail;
     this.title = targetNew.title;
     this.id = targetNew.id;
   }
@@ -114,7 +114,7 @@ export class NewPanelComponent implements OnInit {
     title : $('#cNewtitlebTF').val(),
     postdate : SysTime.getFullYear() + '-' + (SysTime.getMonth()+1) + '-' + SysTime.getDay(),
     posttime : SysTime.getHours() + ':' + SysTime.getMinutes() + ':' + SysTime.getMinutes(),
-    detail : $('div#ceditText').froalaEditor('html.get') + '',
+    detail : this.content + '',
     employeeId: 1,
     status: $('#cNewstatusDDL :selected').val()
   };
